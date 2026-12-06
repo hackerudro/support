@@ -24,8 +24,8 @@
   },
   "support": {
     "patreon": {
-      "enabled": false,
-      "url": "",
+      "enabled": true,
+      "url": "https://www.patreon.com/17176175/join",
       "startingPrice": 3,
       "currency": "USD",
       "title": "Become a Supporter",
