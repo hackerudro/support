@@ -122,6 +122,7 @@ jobs:
             echo "Waiting for the CDN ($i)"; sleep 10
           done
           grep -q "Fuel My" page.html
-          curl -fsS -o /dev/null "${PAGE_URL}favicon.svg"
-          curl -fsS -o /dev/null "${PAGE_URL}images/og-image.png"
+          # Pages can answer 503 for a few seconds right after a deploy, so retry.
+          curl -fsS --retry 6 --retry-all-errors --retry-delay 10 -o /dev/null "${PAGE_URL}favicon.svg"
+          curl -fsS --retry 6 --retry-all-errors --retry-delay 10 -o /dev/null "${PAGE_URL}images/og-image.png"
           echo "Live site OK: $PAGE_URL"
