@@ -8,22 +8,21 @@ const external = contact?.url.startsWith('http');
 <footer class="site-footer">
   <div class="wrap grid">
     <p class="name">
-      &copy; <span data-year>{year}</span> {creator.name}
+      &copy; <span data-year>{year}</span> {creator.displayName || creator.name}
     </p>
     <p class="privacy" id="privacy">
       <span class="mono">Privacy</span>
       This site sets no cookies and runs no analytics, ads or trackers. Support links open on the providers' own
       websites, which have their own privacy policies.
     </p>
-    <p class="right">
-      {contact && (
+    {contact && (
+      <p class="right">
         <a class="link" href={contact.url} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           {contact.label}
           {external && <span class="visually-hidden"> (opens in a new tab)</span>}
         </a>
-      )}
-      <span class="mono motto">Made with curiosity in Bangladesh.</span>
-    </p>
+      </p>
+    )}
   </div>
 </footer>
 
@@ -59,9 +58,6 @@ const external = contact?.url.startsWith('http');
     gap: 8px;
     justify-items: end;
     text-align: right;
-  }
-  .motto {
-    color: var(--muted);
   }
   @media (max-width: 900px) {
     .name,
