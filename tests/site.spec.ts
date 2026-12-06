@@ -216,3 +216,23 @@ test('no horizontal overflow on a small phone', async ({ page }) => {
   await page.goto('./');
   await expectNoOverflow(page);
 });
+
+test('header items never overlap', async ({ page }) => {
+  for (const width of [320, 360, 390, 430, 768, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('./');
+    const boxes = await page.evaluate(() =>
+      ['.brand .logo', '.brand-name', '.nav-link:not(.nav-support)', '.nav-support']
+        .map((s) => document.querySelector(s) as HTMLElement | null)
+        .filter((el): el is HTMLElement => !!el && el.offsetParent !== null)
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right };
+        })
+    );
+    for (let i = 1; i < boxes.length; i++) {
+      expect(boxes[i].left, `header item ${i} overlaps the previous one at ${width}px`).toBeGreaterThanOrEqual(boxes[i - 1].right);
+    }
+    expect(boxes[boxes.length - 1].right).toBeLessThanOrEqual(width);
+  }
+});

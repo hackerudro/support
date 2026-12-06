@@ -52,8 +52,9 @@ Save a square photo as `public/images/portrait.jpg` (at least 400x400, under 200
 ### Design changes
 
 Design tokens (colours, fonts, spacing) are at the top of `src/styles/global.css`. Sections are
-components in `src/components/`. After changing the monogram or hero figure, run `npm run assets`
-to regenerate the social image and icons.
+components in `src/components/`. To replace the logo, save the new artwork (on a white background) as `brand/logo-original.webp`,
+run `npm run logo`, then `npm run assets` to regenerate the favicons and social image.
+After changing the hero figure, run `npm run assets` too.
 
 ## Checks and tests
 

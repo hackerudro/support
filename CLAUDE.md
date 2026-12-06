@@ -57,10 +57,11 @@ scripts/check-punctuation.mjs    npm run check:punctuation (add --fix to replace
 scripts/check-secrets.mjs        npm run check:secrets
 scripts/check-links.mjs          npm run check:links (checks enabled payment links resolve)
 scripts/generate-assets.mjs      npm run assets (OG image, favicons, fallback image, via headless Chrome)
+scripts/process-logo.mjs         npm run logo (logo on white -> transparent, trimmed)
 scripts/serve.mjs                local server that mimics GitHub Pages under /support/
 scripts/build-fixture.mjs        builds dist-fixture/ from tests/fixtures/support.all-enabled.json
 src/components/                  Header, Hero, About, Interests, WhySupport, Support,
-                                 PaymentLink, BkashMethod, CryptoMethod, Closing, Footer, Icon, Monogram
+                                 PaymentLink, BkashMethod, CryptoMethod, Closing, Footer, Icon
 src/styles/global.css            design tokens and shared styles
 tests/                           site.spec.ts, fixture.spec.ts, screens.spec.ts
 .github/workflows/deploy.yml     CI: validate, secrets, punctuation, build, test, deploy
@@ -112,7 +113,10 @@ CI deploys automatically. Then verify the live site (section 8).
 - **Update the biography**: `creator.biography` (structured data and meta) plus the copy in
   `src/components/Hero.astro` and `About.astro`.
 - **Design changes**: tokens are at the top of `src/styles/global.css`. Keep the hairline editorial structure,
-  no generic rounded card grids, no neon. After changing the hero figure or monogram run `npm run assets`.
+  no generic rounded card grids, no neon. Logo: the owner's GM logo. Original artwork in `brand/logo-original.webp`; `npm run logo` removes the
+  white background (keeps the internal white highlights) and writes `brand/logo-transparent.png` and
+  `public/images/logo.webp` (header and closing signature). Then `npm run assets` rebuilds the favicons and
+  social image from it. Never show the logo on a white box. After changing the hero figure run `npm run assets`.
 - **Never** create a new repository for an update, and never redesign the page just to add a method.
 
 ## 7. Testing requirements
