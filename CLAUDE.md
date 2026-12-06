@@ -66,6 +66,12 @@ tests/                           site.spec.ts, fixture.spec.ts, screens.spec.ts
 .github/workflows/deploy.yml     CI: validate, secrets, punctuation, build, test, deploy
 ```
 
+## 4b. Live status (2026-12-06)
+
+Active: Patreon (https://www.patreon.com/17176175/join, from $3/month) and bKash (personal account, Send Money,
+number approved by the owner for public display). Hidden: Gumroad Membership, Gumroad Coffee (needs 30 days
+of Gumroad account history), Bitcoin (disabled). Portrait: `public/images/portrait.webp`.
+
 ## 5. Payment configuration (`config/support.json`)
 
 Everything public lives in this file, so treat it as public. Rules enforced by `npm run validate`:
@@ -122,8 +128,9 @@ CI deploys automatically. Then verify the live site (section 8).
 
 ## 8. Deployment
 
-- Repository: `support` on the owner's GitHub account (see README for the exact URL once created).
-- Public URL: `https://<github-username>.github.io/support/`, stored in `site.url`. Its path sets Astro's
+- Repository: https://github.com/hackerudro/support (public, branch `main`). GitHub account: `hackerudro`.
+- Public URL: https://hackerudro.github.io/support/, stored in `site.url`.
+- Commits use the GitHub no-reply email (set in this repo's local git config), not a personal address. Its path sets Astro's
   `base`, so assets and links work under `/support/`.
 - GitHub Pages source: **GitHub Actions** (`.github/workflows/deploy.yml`). Pushing to `main` deploys.
 - After a push: `gh run watch` (or `gh run list --limit 1`), then open the live URL, check the changed

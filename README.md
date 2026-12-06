@@ -6,7 +6,8 @@ independent research, learning, software and creative work through official prov
 
 Static site built with [Astro](https://astro.build), hosted free on GitHub Pages.
 
-- Live site: set in `config/support.json` (`site.url`), e.g. `https://<github-username>.github.io/support/`
+- Live site: https://hackerudro.github.io/support/
+- Repository: https://github.com/hackerudro/support
 - Hosting cost: $0. No backend, database, analytics, cookies or trackers.
 
 ## Quick start
