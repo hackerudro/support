@@ -1,0 +1,38 @@
+---
+// Bitcoin. Prepared for the future, DISABLED by default.
+// It only renders when config.support.bitcoin has enabled: true AND
+// legalReviewConfirmed: true AND a valid public receiving address.
+// Never add private keys, seed phrases or exchange logins anywhere in this project.
+import Icon from './Icon.astro';
+
+interface Props {
+  method: { id: string; provider: string; title: string; subtitle: string; description: string; address: string };
+}
+const { method: m } = Astro.props;
+---
+<article class="method" data-method="bitcoin" aria-labelledby="bitcoin-title">
+  <div class="m-meta">
+    <span class="provider mono">{m.provider}</span>
+    <span class="kind mono is-once">
+      <Icon name="circle-dot" size={14} />
+      One-time
+    </span>
+  </div>
+  <div class="m-main">
+    <h4 id="bitcoin-title">{m.title}</h4>
+    <p class="subtitle">{m.subtitle}</p>
+    <p class="desc">{m.description}</p>
+    <div class="number-row">
+      <div>
+        <span class="number-label mono">Bitcoin receiving address</span>
+        <span class="number-value address" translate="no">{m.address}</span>
+      </div>
+      <button class="btn btn-ghost btn-small copy" type="button" data-copy={m.address} data-copy-label="Bitcoin address" hidden>
+        <Icon name="copy" size={16} class="i-copy" />
+        <Icon name="check" size={16} class="i-done" />
+        <span>Copy address</span>
+      </button>
+    </div>
+    <p class="note">Send only Bitcoin on the Bitcoin network. Crypto transfers cannot be reversed.</p>
+  </div>
+</article>

@@ -1,0 +1,159 @@
+---
+import { loadConfig } from '../../scripts/lib/support-config.mjs';
+const { creator } = loadConfig();
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index mono" aria-hidden="true">01</span>
+      <h2 id="about-title" class="section-title">About me</h2>
+    </div>
+
+    <div class="body">
+      <p class="lead">I've always been fascinated by systems.</p>
+
+      <div class="text">
+        <p>
+          Whether it's a piece of software, a healthcare process, artificial intelligence or human behavior, I enjoy
+          understanding what happens beneath the surface.
+        </p>
+        <p>
+          My academic background is in Computer Science and Engineering, while my professional journey has taken me
+          into healthcare operations, technology, automation and research.
+        </p>
+        <p>
+          Outside of work, I spend my time learning, experimenting, writing and building things, simply because I'm
+          curious about what is possible.
+        </p>
+        <p>
+          I believe knowledge becomes more valuable when it is shared. This page exists for anyone who wants to support
+          that journey.
+        </p>
+      </div>
+
+      <aside class="notes" aria-label="In brief">
+        {creator.photo && (
+          <figure class="portrait">
+            <img src={base + creator.photo} alt={creator.photoAlt} width="480" height="480" loading="lazy" decoding="async" />
+            <figcaption class="mono">Fig. 2. {creator.name}</figcaption>
+          </figure>
+        )}
+        <dl>
+          <div>
+            <dt class="mono">Studied</dt>
+            <dd>B.Sc. in Computer Science and Engineering</dd>
+          </div>
+          <div>
+            <dt class="mono">Works in</dt>
+            <dd>Healthcare operations, technology, automation and research</dd>
+          </div>
+          <div>
+            <dt class="mono">Based in</dt>
+            <dd>{creator.location}</dd>
+          </div>
+          <div>
+            <dt class="mono">Off the clock</dt>
+            <dd>Learning, experimenting, writing and building</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    gap: 0 24px;
+  }
+  .lead {
+    grid-column: 3 / span 7;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .text {
+    grid-column: 3 / span 6;
+    color: var(--text-2);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  .text p:last-child {
+    color: var(--text);
+  }
+  .notes {
+    grid-column: 10 / span 3;
+    grid-row: 1 / span 2;
+  }
+  .portrait {
+    margin: 0 0 32px;
+  }
+  .portrait img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 6px;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+  .portrait figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+  }
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  dl > div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  dt {
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9875rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 1080px) {
+    .lead,
+    .text {
+      grid-column: 1 / span 8;
+    }
+    .notes {
+      grid-column: 9 / span 4;
+    }
+  }
+  @media (max-width: 760px) {
+    .body {
+      display: block;
+    }
+    .portrait img {
+      max-width: 200px;
+    }
+    .notes {
+      margin-top: 48px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+    }
+  }
+  @media (max-width: 420px) {
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+// GM monogram: a geometric G, an M whose middle vertex is a node.
+// Same drawing as public/favicon.svg.
+interface Props {
+  size?: number;
+  class?: string;
+  title?: string;
+}
+const { size = 32, class: className = '', title } = Astro.props;
+---
+<svg
+  class={`monogram ${className}`}
+  width={size}
+  height={size}
+  viewBox="8 12 56 40"
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  focusable="false"
+>
+  <path d="M29.5 23.5 A12 12 0 1 0 33 32 L24.5 32" fill="none" stroke="var(--mono-g, #F1F5F9)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M39 44 L39 20 L48 33 L57 20 L57 44" fill="none" stroke="var(--mono-m, #60A5FA)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+  <circle cx="48" cy="33" r="3" fill="var(--mono-node, #67E8F9)"></circle>
+</svg>

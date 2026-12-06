@@ -1,0 +1,86 @@
+{
+  "site": {
+    "name": "Golam Morshed | Support My Work",
+    "title": "Support My Work | Golam Morshed",
+    "description": "Support the independent research, creative projects and lifelong learning of Golam Morshed, a computer science enthusiast and healthcare professional from Bangladesh.",
+    "url": "https://hackerudro.github.io/support/",
+    "language": "en",
+    "socialImage": "images/og-image.png",
+    "socialImageAlt": "Golam Morshed. Fuel My Curiosity. Think. Build. Explore.",
+    "themeColor": "#080B12"
+  },
+  "creator": {
+    "name": "MD Golam Morshed",
+    "shortName": "Golam",
+    "location": "Bangladesh",
+    "biography": "A computer science nerd with a career in healthcare and an endless curiosity about how the world works.",
+    "photo": "images/portrait.webp",
+    "photoAlt": "Portrait of Golam Morshed in a dark overshirt and a white T-shirt",
+    "contact": {
+      "enabled": false,
+      "label": "",
+      "url": ""
+    }
+  },
+  "support": {
+    "patreon": {
+      "enabled": false,
+      "url": "",
+      "startingPrice": 3,
+      "currency": "USD",
+      "title": "Become a Supporter",
+      "description": "Support my ongoing work through a monthly contribution and help me continue learning, researching, experimenting and creating.",
+      "button": "Support on Patreon",
+      "note": "A recurring monthly membership, billed by Patreon. You can change or cancel it on Patreon at any time."
+    },
+    "gumroadMembership": {
+      "enabled": false,
+      "url": "",
+      "price": 3,
+      "currency": "USD",
+      "tiers": [],
+      "title": "Join My Journey",
+      "subtitle": "Monthly Support",
+      "description": "Become a member and support my independent work, research and ongoing creative projects.",
+      "button": "Join on Gumroad",
+      "note": "A recurring monthly membership, billed by Gumroad. You can cancel it on Gumroad at any time."
+    },
+    "gumroadCoffee": {
+      "enabled": false,
+      "url": "",
+      "suggestedAmounts": [
+        5,
+        10,
+        25
+      ],
+      "currency": "USD",
+      "customAmounts": true,
+      "title": "Buy Me a Coffee",
+      "subtitle": "One-Time Support",
+      "description": "Prefer a one-time contribution instead of a monthly membership? Buy me a virtual coffee and help fuel my next idea.",
+      "button": "Buy Me a Coffee",
+      "note": "A single payment on Gumroad. Nothing recurs."
+    },
+    "bkash": {
+      "enabled": true,
+      "publicDisplayApproved": true,
+      "accountType": "personal",
+      "number": "01731732588",
+      "paymentLink": "",
+      "qrImage": "",
+      "title": "Support from Bangladesh",
+      "subtitle": "Local Support in BDT",
+      "description": "If you are based in Bangladesh, you can support my work through bKash.",
+      "button": "Support via bKash"
+    },
+    "bitcoin": {
+      "enabled": false,
+      "legalReviewConfirmed": false,
+      "provider": "Binance",
+      "network": "Bitcoin",
+      "address": "",
+      "title": "Support with Bitcoin",
+      "description": "A one-time contribution in Bitcoin."
+    }
+  }
+}

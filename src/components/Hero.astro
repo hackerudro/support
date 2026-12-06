@@ -1,0 +1,275 @@
+---
+import Icon from './Icon.astro';
+import { loadConfig } from '../../scripts/lib/support-config.mjs';
+const { creator } = loadConfig();
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="kicker mono rise d0">{creator.name}, {creator.location}</p>
+      <h1 id="hero-title" class="rise d1">Fuel My<br /> Curiosity.</h1>
+      <p class="tagline rise d2">
+        <span>A computer science nerd <em>by passion.</em></span>
+        <span>A healthcare professional <em>by experience.</em></span>
+        <span>A lifelong learner <em>by choice.</em></span>
+      </p>
+
+      <div class="intro rise d3">
+        {creator.photo && (
+          <img class="portrait" src={base + creator.photo} width="80" height="80" alt="" loading="eager" decoding="async" />
+        )}
+        <div>
+          <p class="hello">Hi, I'm {creator.shortName}.</p>
+          <p>
+            A computer science nerd with a career in healthcare and an endless curiosity about how the world works.
+            I like exploring ideas, building useful things, doing independent research and sharing what I learn along the way.
+          </p>
+          <p>
+            If something I've made, written or shared has been helpful to you, this is a small corner of the internet
+            where you can support my work.
+          </p>
+        </div>
+      </div>
+
+      <div class="actions rise d4">
+        <a class="btn btn-primary" href="#support">
+          Support My Work
+          <Icon name="arrow-down" size={18} class="icon-down" />
+        </a>
+        <a class="btn btn-ghost" href="#about">About me</a>
+      </div>
+    </div>
+
+    <figure class="figure rise d2" data-attractor>
+      <div class="plate">
+        <canvas
+          width="600"
+          height="600"
+          role="img"
+          aria-label="A generative drawing: millions of points from two short equations settle into a fine, swirling shape in blue and cyan, like silk threads."
+        ></canvas>
+        <noscript>
+          <img src={base + 'images/attractor.png'} alt="A swirling shape of fine blue and cyan threads drawn from two short equations." width="800" height="800" />
+        </noscript>
+      </div>
+      <figcaption>
+        <div class="cap-row">
+          <span class="mono fig-no">Fig. 1</span>
+          <button class="btn btn-ghost btn-small redraw" type="button" data-attractor-next hidden>
+            <Icon name="refresh-cw" size={16} />
+            Draw another
+          </button>
+        </div>
+        <p class="cap-text">
+          A Clifford attractor. Two short equations, repeated a few million times, draw a shape that neither of them
+          seems to contain. Simple rules, surprising results: the kind of thing I could look at all day.
+        </p>
+        <p class="visually-hidden">The equations: x next equals sine of a times y, plus c times cosine of a times x. y next equals sine of b times x, plus d times cosine of b times y.</p>
+        <p class="mono equations" aria-hidden="true">
+          <span>x<sub>n+1</sub> = sin(a&middot;y<sub>n</sub>) + c&middot;cos(a&middot;x<sub>n</sub>)</span>
+          <span>y<sub>n+1</sub> = sin(b&middot;x<sub>n</sub>) + d&middot;cos(b&middot;y<sub>n</sub>)</span>
+        </p>
+        <p class="mono params" data-attractor-params aria-live="polite">a = &minus;1.40 &nbsp; b = 1.60 &nbsp; c = 1.00 &nbsp; d = 0.70</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-figure.ts';
+</script>
+
+<style>
+  .hero {
+    padding-block: clamp(32px, 4.5vw, 72px) clamp(64px, 9vw, 128px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 24px;
+    align-items: start;
+  }
+  .copy {
+    grid-column: 1 / span 7;
+    padding-top: clamp(0px, 1.5vw, 24px);
+  }
+  .figure {
+    grid-column: 8 / span 5;
+    margin: 0;
+    padding-top: clamp(0px, 1.5vw, 24px);
+  }
+  .kicker {
+    color: var(--muted);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .kicker::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+  .tagline {
+    display: grid;
+    gap: 2px;
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.75vw, 1.4375rem);
+    line-height: 1.35;
+    color: var(--muted);
+    margin-bottom: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.01em;
+  }
+  .tagline em {
+    font-style: normal;
+    color: var(--text);
+  }
+  .intro {
+    display: flex;
+    gap: 24px;
+    max-width: 38rem;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+  .hello {
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 0.5em;
+  }
+  .portrait {
+    flex: none;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .plate {
+    position: relative;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(closest-side, rgba(96, 165, 250, 0.07), transparent 75%),
+      var(--bg-raised);
+    overflow: hidden;
+  }
+  /* Crop marks in the corners, as on a printed plate. */
+  .plate::before,
+  .plate::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--muted);
+    border-style: solid;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .plate::before {
+    top: 10px;
+    left: 10px;
+    border-width: 1px 0 0 1px;
+  }
+  .plate::after {
+    bottom: 10px;
+    right: 10px;
+    border-width: 0 1px 1px 0;
+  }
+  .plate canvas,
+  .plate img {
+    width: 100%;
+    height: 100%;
+  }
+  /* No-JavaScript still sits exactly over the (empty) canvas. */
+  .plate img {
+    position: absolute;
+    inset: 0;
+  }
+  figcaption {
+    padding-top: 16px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .cap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  .fig-no {
+    color: var(--text);
+  }
+  .redraw {
+    color: var(--text-2);
+  }
+  .redraw[hidden] {
+    display: none;
+  }
+  .cap-text {
+    margin-bottom: 14px;
+  }
+  .equations {
+    display: grid;
+    gap: 2px;
+    color: var(--text-2);
+    margin-bottom: 6px;
+  }
+  .params {
+    color: var(--accent);
+    white-space: pre-wrap;
+  }
+
+  @media (max-width: 1080px) {
+    .copy {
+      grid-column: 1 / span 12;
+    }
+    .figure {
+      grid-column: 1 / span 12;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 28px;
+      margin-top: 64px;
+      align-items: end;
+    }
+    figcaption {
+      padding-top: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .figure {
+      display: block;
+      margin-top: 56px;
+    }
+    figcaption {
+      padding-top: 14px;
+    }
+    .intro {
+      flex-direction: column;
+      gap: 18px;
+    }
+    .actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

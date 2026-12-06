@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
+import groteskUrl from '../assets/fonts/space-grotesk-latin-wght-normal.woff2?url';
+import { loadConfig } from '../../scripts/lib/support-config.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const config = loadConfig();
+const site = config.site;
+const creator = config.creator;
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const publicUrl: string = site.url || '';
+const canonical = publicUrl ? new URL(Astro.url.pathname.replace(base, ''), publicUrl).href : undefined;
+const asset = (p: string) => (publicUrl ? new URL(p, publicUrl).href : base + p);
+const ogImage = asset(site.socialImage);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: creator.name,
+  alternateName: 'Golam Morshed',
+  description: creator.biography,
+  ...(publicUrl ? { url: publicUrl } : {}),
+  ...(creator.photo ? { image: asset(creator.photo) } : {}),
+  homeLocation: { '@type': 'Country', name: creator.location },
+  knowsAbout: [
+    'Computer science',
+    'Artificial intelligence',
+    'Software engineering',
+    'Healthcare technology',
+    'Cybersecurity',
+    'Open-source software'
+  ]
+};
+
+---
+<!doctype html>
+<html lang={site.language || 'en'} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={creator.name} />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}icons/favicon-32.png`} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
+
+    <link rel="preload" href={groteskUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.socialImageAlt} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={site.socialImageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, String.fromCharCode(92) + "u003c")} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

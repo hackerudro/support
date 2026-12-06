@@ -1,0 +1,112 @@
+---
+// bKash, for supporters in Bangladesh. Shows only details the owner approved for
+// public display (config: bkash.publicDisplayApproved). Never asks for a PIN or OTP.
+import Icon from './Icon.astro';
+
+interface Props {
+  method: {
+    id: string;
+    provider: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    button: string;
+    number: string | null;
+    numberDisplay: string | null;
+    paymentLink: string | null;
+    qrImage: string | null;
+    menu: string;
+    accountLabel: string;
+    steps: string[];
+  };
+}
+const { method: m } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<article class="method" data-method="bkash" aria-labelledby="bkash-title">
+  <div class="m-meta">
+    <span class="provider mono">{m.provider}</span>
+    <span class="kind mono is-once">
+      <Icon name="circle-dot" size={14} />
+      Any amount, in BDT
+    </span>
+  </div>
+
+  <div class="m-main">
+    <h4 id="bkash-title">{m.title}</h4>
+    <p class="subtitle">{m.subtitle}</p>
+    <p class="desc">{m.description}</p>
+
+    {m.number && (
+      <div class="number-row">
+        <div>
+          <span class="number-label mono">bKash number, {m.accountLabel.toLowerCase()} ({m.menu})</span>
+          <span class="number-value" translate="no">{m.numberDisplay}</span>
+        </div>
+        <button class="btn btn-ghost btn-small copy" type="button" data-copy={m.number} data-copy-label="bKash number" hidden>
+          <Icon name="copy" size={16} class="i-copy" />
+          <Icon name="check" size={16} class="i-done" />
+          <span>Copy number</span>
+        </button>
+      </div>
+    )}
+
+    <details class="steps">
+      <summary>
+        <span>How to send with bKash</span>
+        <Icon name="chevron-down" size={18} class="chev" />
+      </summary>
+      <ol>
+        {m.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </details>
+
+    <p class="safety">
+      <Icon name="shield-check" size={16} />
+      <span>I will never ask for your PIN, password or OTP. Do not share them with anyone.</span>
+    </p>
+  </div>
+
+  <div class="m-action">
+    {m.paymentLink ? (
+      <a class="btn btn-primary" href={m.paymentLink} target="_blank" rel="noopener noreferrer" data-provider-link>
+        {m.button}
+        <Icon name="arrow-up-right" size={18} class="icon-move" />
+        <span class="visually-hidden"> (opens bkash.com in a new tab)</span>
+      </a>
+    ) : (
+      m.number && (
+        <button class="btn btn-primary" type="button" data-copy={m.number} data-copy-label="bKash number" hidden>
+          {m.button}
+          <Icon name="copy" size={18} />
+          <span class="visually-hidden">: copies the bKash number</span>
+        </button>
+      )
+    )}
+    {m.qrImage && (
+      <button class="btn btn-ghost" type="button" data-dialog-open="bkash-qr" hidden>
+        <Icon name="qr-code" size={18} />
+        Show QR code
+      </button>
+    )}
+    <span class="secure mono">
+      <Icon name="lock" size={13} />
+      Paid in your bKash app
+    </span>
+  </div>
+
+  {m.qrImage && (
+    <dialog id="bkash-qr" class="qr-dialog" aria-labelledby="bkash-qr-title">
+      <div class="qr-inner">
+        <div class="qr-head">
+          <h5 id="bkash-qr-title">bKash QR code</h5>
+          <button class="btn btn-ghost btn-small" type="button" data-dialog-close aria-label="Close QR code" autofocus>
+            <Icon name="x" size={18} />
+          </button>
+        </div>
+        <img src={base + m.qrImage} alt={`Official bKash QR code for ${m.numberDisplay ?? 'this account'}`} width="320" height="320" loading="lazy" />
+        <p>Scan with the bKash app, then check the name before you confirm.</p>
+      </div>
+    </dialog>
+  )}
+</article>

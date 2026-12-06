@@ -1,0 +1,127 @@
+# Builds, checks, tests and deploys the site to GitHub Pages on every push to main.
+# Actions are official (actions/*) and pinned to full commit SHAs.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Default to no permissions; each job asks only for what it needs.
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  NODE_VERSION: '22.23.4'
+
+jobs:
+  build:
+    name: Validate, test and build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate support configuration
+        run: npm run validate
+
+      - name: Check for secrets and private data
+        run: npm run check:secrets
+
+      - name: Check punctuation (no em dashes)
+        run: npm run check:punctuation
+
+      - name: Check the public URL matches this repository
+        # site.url in config/support.json sets the base path. A mismatch would break every asset link.
+        env:
+          EXPECTED: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          node -e '
+            const url = JSON.parse(require("fs").readFileSync("config/support.json", "utf8")).site.url;
+            const expected = process.env.EXPECTED.toLowerCase();
+            if (!url) { console.log("::error::site.url is empty in config/support.json. Expected " + expected); process.exit(1); }
+            if (url.toLowerCase() !== expected) { console.log("::error::site.url is " + url + " but this repository publishes to " + expected); process.exit(1); }
+            console.log("site.url OK: " + url);
+          '
+
+      - name: Build site
+        run: npm run build
+
+      - name: Scan the built site for secrets and symbolic links
+        run: node scripts/check-secrets.mjs --dist
+
+      - name: Build test fixture (all payment methods, never deployed)
+        run: npm run build:fixture
+
+      - name: Ensure Google Chrome is available for tests
+        run: google-chrome --version || npx playwright install --with-deps chrome
+
+      - name: Run browser tests
+        run: npm test
+
+      - name: Keep test traces on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
+
+      - name: Upload site for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Verify the live site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "$PAGE_URL" -o page.html && grep -q "Fuel My" page.html; then break; fi
+            echo "Waiting for the CDN ($i)"; sleep 10
+          done
+          grep -q "Fuel My" page.html
+          curl -fsS -o /dev/null "${PAGE_URL}favicon.svg"
+          curl -fsS -o /dev/null "${PAGE_URL}images/og-image.png"
+          echo "Live site OK: $PAGE_URL"

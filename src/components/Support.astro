@@ -1,0 +1,459 @@
+---
+import PaymentLink from './PaymentLink.astro';
+import BkashMethod from './BkashMethod.astro';
+import CryptoMethod from './CryptoMethod.astro';
+import Icon from './Icon.astro';
+import { loadConfig, activeMethods, groupByCategory } from '../../scripts/lib/support-config.mjs';
+
+const groups = groupByCategory(activeMethods(loadConfig()));
+const intro: Record<string, string> = {
+  monthly: 'A small amount each month, billed by the platform. Change or cancel whenever you like.',
+  'one-time': 'A single contribution, with nothing that repeats.',
+  local: 'For supporters in Bangladesh, in Taka.'
+};
+---
+<section id="support" class="section support" aria-labelledby="support-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index mono" aria-hidden="true">04</span>
+      <h2 id="support-title" class="section-title">Support the Journey.</h2>
+    </div>
+
+    <div class="support-intro">
+      <p>
+        If you'd like to help me keep learning, building, researching and creating, choose whichever option works
+        best for you.
+      </p>
+      <p class="muted">Every contribution is voluntary and genuinely appreciated.</p>
+    </div>
+
+    {groups.length > 0 ? (
+      <div class="groups">
+        {groups.map((g) => (
+          <div class="group" data-category={g.key}>
+            <div class="group-head">
+              <h3>{g.label}</h3>
+              <p>{intro[g.key]}</p>
+            </div>
+            <div class="methods">
+              {g.methods.map((m: any) =>
+                m.kind === 'bkash' ? (
+                  <BkashMethod method={m} />
+                ) : m.kind === 'crypto' ? (
+                  <CryptoMethod method={m} />
+                ) : (
+                  <PaymentLink method={m} />
+                )
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="empty" data-support-empty>
+        <Icon name="hourglass" size={22} />
+        <p>
+          I'm setting up the support options right now. They will appear here very soon. Thank you for stopping by,
+          and for your patience.
+        </p>
+      </div>
+    )}
+
+    <div class="fineprint">
+      <p>
+        <strong>How payments work.</strong> Every payment happens on the provider's own website or app. This site never
+        sees, collects or stores your card or account details.
+      </p>
+      <p>
+        <strong>Not a charity.</strong> Contributions are voluntary personal support for an individual creator. They are
+        not charitable donations and are not tax-deductible.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" data-toast></div>
+</section>
+
+<script>
+  import '../scripts/interactions.ts';
+</script>
+
+<style is:global>
+  .support-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 24px;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .support-intro p {
+    grid-column: 3 / span 7;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+  }
+  .support-intro p.muted {
+    color: var(--muted);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+    margin-top: 6px;
+  }
+
+  .group {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0 24px;
+    padding-block: 36px;
+    border-top: 1px solid var(--line);
+  }
+  .group-head {
+    grid-column: 1 / span 3;
+    padding-right: 12px;
+  }
+  .group-head h3 {
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+  }
+  .group-head p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .methods {
+    grid-column: 4 / span 9;
+    display: grid;
+    gap: 16px;
+  }
+
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'meta meta'
+      'main action';
+    gap: 18px 40px;
+    padding: clamp(22px, 3vw, 36px);
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.9), rgba(12, 17, 27, 0.9));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .method::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.5s var(--ease);
+  }
+  .method:hover {
+    border-color: #34435c;
+  }
+  .method:hover::before {
+    width: 120px;
+  }
+  .m-meta {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .provider {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+  }
+  .kind.is-recurring {
+    color: var(--accent-2);
+  }
+  .m-main {
+    grid-area: main;
+    max-width: 36rem;
+  }
+  .m-main h4 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-family: var(--font-display);
+    color: var(--accent);
+    font-size: 1.125rem;
+    margin-bottom: 16px;
+  }
+  .desc {
+    color: var(--text-2);
+  }
+  .detail,
+  .note {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-top: 14px;
+  }
+  .note {
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+  .tiers {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .m-action {
+    grid-area: action;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 240px;
+  }
+  .secure {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .number-row {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: rgba(8, 11, 18, 0.6);
+  }
+  .number-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+  }
+  .number-value {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .number-value.address {
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    word-break: break-all;
+  }
+  .copy .i-done,
+  .copy[data-copied='true'] .i-copy {
+    display: none;
+  }
+  .copy[data-copied='true'] .i-done {
+    display: block;
+    color: var(--accent-2);
+  }
+  [data-copy][hidden],
+  [data-dialog-open][hidden] {
+    display: none;
+  }
+
+  .steps {
+    margin-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .steps summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .steps summary::-webkit-details-marker {
+    display: none;
+  }
+  .steps .chev {
+    transition: transform 0.3s var(--ease);
+    color: var(--muted);
+  }
+  .steps[open] .chev {
+    transform: rotate(180deg);
+  }
+  .steps ol {
+    margin: 0 0 18px;
+    padding-left: 1.3em;
+    color: var(--text-2);
+    display: grid;
+    gap: 6px;
+  }
+  .safety {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .safety .icon {
+    margin-top: 4px;
+    color: var(--accent-2);
+    flex: none;
+  }
+
+  .qr-dialog {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0;
+    width: min(400px, calc(100vw - 32px));
+  }
+  .qr-dialog::backdrop {
+    background: rgba(4, 6, 10, 0.78);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .qr-inner {
+    padding: 20px 20px 24px;
+  }
+  .qr-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .qr-head h5 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  .qr-inner img {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  .qr-inner p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .empty {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 28px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--text-2);
+    max-width: 44rem;
+    margin-left: calc((100% + 24px) / 12 * 2);
+  }
+  .empty .icon {
+    color: var(--accent);
+    flex: none;
+    margin-top: 2px;
+  }
+
+  .fineprint {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 48px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .fineprint strong {
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 50;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    padding: 12px 18px;
+    background: var(--text);
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    transition: opacity 0.25s, transform 0.3s var(--ease);
+    max-width: calc(100vw - 32px);
+  }
+  .toast:empty {
+    padding: 0;
+  }
+  .toast[data-visible='true'] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (max-width: 1080px) {
+    .group-head {
+      grid-column: 1 / span 12;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 0 24px;
+      align-items: baseline;
+    }
+    .methods {
+      grid-column: 1 / span 12;
+    }
+    .support-intro p {
+      grid-column: 1 / span 10;
+    }
+    .empty {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .method {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'meta' 'main' 'action';
+    }
+    .m-action {
+      min-width: 0;
+    }
+    .group-head {
+      display: block;
+    }
+    .support-intro {
+      display: block;
+    }
+    .fineprint {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

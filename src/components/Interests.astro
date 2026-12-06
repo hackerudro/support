@@ -1,0 +1,91 @@
+---
+const interests = [
+  { name: 'Technology', note: 'Mostly the question of how things work underneath, and how to make them work better.' },
+  { name: 'Research', note: 'Reading, asking questions and following them wherever they lead.' },
+  { name: 'Healthcare', note: 'Where systems thinking meets real people, and small improvements matter.' },
+  { name: 'Artificial intelligence', note: 'What it can do, what it cannot, and why that line keeps moving.' },
+  { name: 'Human behavior', note: 'Psychology, decisions and the patterns that sit behind them.' },
+  { name: 'Software development', note: 'Building small, useful tools and learning something from each one.' }
+];
+---
+<section id="interests" class="section" aria-labelledby="interests-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index mono" aria-hidden="true">02</span>
+      <h2 id="interests-title" class="section-title">Things I keep coming back to</h2>
+    </div>
+
+    <ol class="list">
+      {interests.map((item, i) => (
+        <li>
+          <span class="n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{item.name}</h3>
+          <p>{item.note}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="also">
+      <span class="mono">Also on my mind</span>
+      Cybersecurity, open-source software, scientific discoveries, psychology and writing.
+    </p>
+  </div>
+</section>
+
+<style>
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    padding: clamp(24px, 3vw, 36px) 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .n {
+    grid-row: 1 / span 2;
+    color: var(--accent);
+    padding-top: 0.6em;
+  }
+  h3 {
+    font-size: clamp(1.625rem, 2.9vw, 2.5rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  li p {
+    color: var(--muted);
+    max-width: 28rem;
+    margin: 0;
+  }
+  li:hover h3 {
+    color: var(--accent-2);
+  }
+  .also {
+    margin-top: 36px;
+    color: var(--text-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    align-items: baseline;
+  }
+  .also .mono {
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+    li {
+      grid-template-columns: 44px minmax(0, 1fr);
+    }
+  }
+</style>

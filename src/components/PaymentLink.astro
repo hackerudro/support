@@ -1,0 +1,76 @@
+---
+// A payment method that sends the visitor to the provider's own page
+// (Patreon, Gumroad Membership, Gumroad Coffee). No payment data is handled here.
+import Icon from './Icon.astro';
+
+interface Tier { name: string; price: string; url: string }
+interface Props {
+  method: {
+    id: string;
+    provider: string;
+    recurring: boolean;
+    title: string;
+    subtitle: string;
+    description: string;
+    note?: string;
+    button: string;
+    url: string;
+    host: string;
+    amounts?: string[];
+    customAmounts?: boolean;
+    tiers?: Tier[];
+  };
+}
+const { method: m } = Astro.props;
+const list = (items: string[]) =>
+  items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`;
+---
+<article class="method" data-method={m.id} aria-labelledby={`${m.id}-title`}>
+  <div class="m-meta">
+    <span class="provider mono">{m.provider}</span>
+    <span class:list={['kind mono', m.recurring ? 'is-recurring' : 'is-once']}>
+      <Icon name={m.recurring ? 'repeat' : 'circle-dot'} size={14} />
+      {m.recurring ? 'Recurring monthly' : 'One-time'}
+    </span>
+  </div>
+
+  <div class="m-main">
+    <h4 id={`${m.id}-title`}>{m.title}</h4>
+    <p class="subtitle">{m.subtitle}</p>
+    <p class="desc">{m.description}</p>
+
+    {m.amounts && m.amounts.length > 0 && (
+      <p class="detail">
+        Suggested amounts: {list(m.amounts)}.
+        {m.customAmounts && ' You can choose your own amount on the Gumroad page.'}
+      </p>
+    )}
+
+    {m.tiers && m.tiers.length > 0 && (
+      <ul class="tiers">
+        {m.tiers.map((t) => (
+          <li>
+            <a class="link" href={t.url} target="_blank" rel="noopener noreferrer">
+              {t.name}, {t.price}
+              <span class="visually-hidden"> (opens gumroad.com in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {m.note && <p class="note">{m.note}</p>}
+  </div>
+
+  <div class="m-action">
+    <a class="btn btn-primary" href={m.url} target="_blank" rel="noopener noreferrer" data-provider-link>
+      {m.button}
+      <Icon name="arrow-up-right" size={18} class="icon-move" />
+      <span class="visually-hidden"> (opens {m.host} in a new tab)</span>
+    </a>
+    <span class="secure mono">
+      <Icon name="lock" size={13} />
+      Paid on {m.host}
+    </span>
+  </div>
+</article>
